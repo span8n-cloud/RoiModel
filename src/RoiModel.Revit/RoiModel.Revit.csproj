@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Version>0.1.0</Version>
+    <RevitApiDir Condition="'$(RevitApiDir)' == ''">$(ProgramW6432)\Autodesk\Revit 2026</RevitApiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RoiModel.Core/RoiModel.Core.csproj" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckRevitReferences" BeforeTargets="ResolveReferences"
+          Condition="!Exists('$(RevitApiDir)\RevitAPI.dll') Or !Exists('$(RevitApiDir)\RevitAPIUI.dll')">
+    <Error Text="RevitAPI.dll and RevitAPIUI.dll were not found in '$(RevitApiDir)'. Set -p:RevitApiDir to the Revit 2026 installation folder." />
+  </Target>
+</Project>

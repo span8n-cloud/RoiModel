@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RoiModel</Name>
+    <Assembly>RoiModel\RoiModel.Revit.dll</Assembly>
+    <AddInId>c0808f83-af9c-47a2-8c3f-8355ab21a4e1</AddInId>
+    <FullClassName>RoiModel.Revit.RoiModelApplication</FullClassName>
+    <VendorId>ROIM</VendorId>
+    <VendorDescription>RoiModel</VendorDescription>
+  </AddIn>
+</RevitAddIns>
